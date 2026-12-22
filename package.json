@@ -1,0 +1,38 @@
+{
+  "name": "scriptvouch-mcp",
+  "mcpName": "io.github.karimdjermoun-svg/scriptvouch-mcp",
+  "version": "0.1.0",
+  "description": "Zero-dependency stdio MCP server for PCI DSS 4.0.1 (Req 6.4.3 & 11.6.1) script inventory, CSP Report-Only generation, and SRI guidance.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "scriptvouch-mcp": "./bin/server.mjs"
+  },
+  "files": [
+    "bin/server.mjs",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "pci-dss",
+    "pci-6-4-3",
+    "csp",
+    "sri",
+    "security",
+    "scriptvouch"
+  ],
+  "homepage": "https://scriptvouch.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/karimdjermoun-svg/scriptvouch-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/karimdjermoun-svg/scriptvouch-mcp/issues"
+  }
+}

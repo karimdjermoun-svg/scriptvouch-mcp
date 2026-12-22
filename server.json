@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.karimdjermoun-svg/scriptvouch-mcp",
+  "description": "PCI DSS 4.0.1 Req 6.4.3 & 11.6.1 script inventory, CSP & SRI integrity server (not a QSA).",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "scriptvouch-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/karimdjermoun-svg/scriptvouch-mcp",
+    "source": "github"
+  }
+}
