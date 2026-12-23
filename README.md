@@ -21,6 +21,31 @@ Zero-dependency stdio **Model Context Protocol (MCP)** server for **PCI DSS v4.0
 }
 ```
 
+## Run in CI + Live Badge
+
+Use the matching [scriptvouch-cli GitHub Action](https://github.com/karimdjermoun-svg/scriptvouch-cli) to gate CI, and this MCP server (`npx -y scriptvouch-mcp`) to run the same checks from Cursor, Claude Code, or Windsurf:
+
+```yaml
+name: ScriptVouch PCI 6.4.3 & 11.6.1 Checkout Gate
+on: [push, pull_request]
+jobs:
+  scriptvouch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: karimdjermoun-svg/scriptvouch-cli@v0.1.0
+        with:
+          url: https://staging.yourstore.com/checkout
+          min-score: "80"
+```
+
+Show a live badge in your README (the image shows the latest stored result for that target, or 'Check Score' if none is stored yet):
+
+```markdown
+[![ScriptVouch PCI 6.4.3 script integrity rating](https://scriptvouch.com/badge/scriptvouch.com.svg?size=micro)](https://scriptvouch.com/?url=https://scriptvouch.com)
+```
+
+Create your own badge at [scriptvouch.com/badges](https://scriptvouch.com/badges). ScriptVouch produces automated technical evidence only; it is not a QSA and does not issue PCI DSS certification (see disclaimer above).
+
 ## Live Research & Free Browser Tools
 
 - **2026 Primary Research:** [PCI DSS 6.4.3 & SRI Adoption Index](https://scriptvouch.com/benchmarks/pci-6-4-3-sri-index) — Across 53 reachable production domains, **69.8%** serve a Content-Security-Policy header, yet only **5.7%** enforce Subresource Integrity (`integrity=`) on third-party scripts.
