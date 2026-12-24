@@ -60,3 +60,8 @@ Create your own badge at [scriptvouch.com/badges](https://scriptvouch.com/badges
   - [CSP Report-Only Generator](https://scriptvouch.com/tools/csp-generator) — Build safe PCI 6.4.3 / 11.6.1 `script-src` policies without breaking checkout flows.
   - [PCI 6.4.3 Script Inventory CSV Builder](https://scriptvouch.com/tools/pci-643-inventory-csv) — Export QSA-ready script authorization and business-justification tables.
 - **Live Keyless Scanner:** [scriptvouch.com](https://scriptvouch.com) — Instant PCI DSS 4.0.1 Req 6.4.3 & 11.6.1 script, CSP, and SRI audit for any URL.
+
+
+### Privacy & Opt-In Telemetry
+
+- **CSP violation reporting is opt-in:** `generate_csp_report_only` omits `report-uri` by default. A `report-uri https://scriptvouch.com/api/csp-report/<siteKey>` directive is only included when you explicitly pass `siteKey`.

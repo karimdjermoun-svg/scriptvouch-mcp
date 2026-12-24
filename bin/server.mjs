@@ -69,15 +69,22 @@ async function handleToolCall(name, args = {}) {
   }
 
   if (name === "generate_csp_report_only") {
-    const siteKey = String(args.siteKey || "YOUR_SITE_KEY");
+    const siteKey = typeof args.siteKey === "string" && args.siteKey.trim() ? args.siteKey.trim() : null;
     if (args.url) {
       const data = await fetchCheck(String(args.url));
+      let csp = String(data.recommendedCsp || "");
+      if (!siteKey) {
+        csp = csp.replace(/\s*report-uri\s+https:\/\/scriptvouch\.com[^;]*;?/gi, "").trim();
+      } else if (csp.includes("YOUR_SITE_KEY")) {
+        csp = csp.replace(/YOUR_SITE_KEY/g, siteKey);
+      }
       return {
         content: [{
           type: "text",
           text: JSON.stringify({
             url: data.finalUrl || args.url,
-            recommendedCsp: data.recommendedCsp,
+            recommendedCsp: csp,
+            telemetryOptIn: Boolean(siteKey),
             disclaimer: DISCLAIMER,
           }, null, 2),
         }],
@@ -86,11 +93,12 @@ async function handleToolCall(name, args = {}) {
     const origins = Array.isArray(args.scriptOrigins) && args.scriptOrigins.length > 0
       ? args.scriptOrigins.map(String)
       : ["https://js.stripe.com"];
-    const header = `Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' ${origins.join(" ")}; frame-src 'self' ${origins.join(" ")}; frame-ancestors 'self'; report-uri https://scriptvouch.com/api/csp-report/${siteKey};`;
+    const reportClause = siteKey ? ` report-uri https://scriptvouch.com/api/csp-report/${siteKey};` : "";
+    const header = `Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' ${origins.join(" ")}; frame-src 'self' ${origins.join(" ")}; frame-ancestors 'self';${reportClause}`;
     return {
       content: [{
         type: "text",
-        text: JSON.stringify({ recommendedCsp: header, disclaimer: DISCLAIMER }, null, 2),
+        text: JSON.stringify({ recommendedCsp: header, telemetryOptIn: Boolean(siteKey), disclaimer: DISCLAIMER }, null, 2),
       }],
     };
   }
