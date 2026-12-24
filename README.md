@@ -1,4 +1,6 @@
 # scriptvouch-mcp
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-karimdjermoun-svg-scriptvouch-mcp-36aab4d4/badge.svg)](https://www.tensorblock.co/mcp/servers/github-karimdjermoun-svg-scriptvouch-mcp-36aab4d4)
+
 
 <!-- live-badge-marketplace-mesh -->
 [![ScriptVouch Live Trust Badge](https://scriptvouch.com/badge/scriptvouch.com.svg)](https://scriptvouch.com/badges) [![GitHub Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-ScriptVouch%20PCI%206.4.3%20Action-2088FF?logo=githubactions&logoColor=white)](https://github.com/marketplace/actions/scriptvouch-pci-6-4-3-11-6-1-checkout-gate)
