@@ -1,5 +1,12 @@
 # scriptvouch-mcp
 
+<!-- live-badge-marketplace-mesh -->
+[![ScriptVouch Live Trust Badge](https://scriptvouch.com/badge/scriptvouch.com.svg)](https://scriptvouch.com/badges) [![GitHub Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-ScriptVouch%20PCI%206.4.3%20Action-2088FF?logo=githubactions&logoColor=white)](https://github.com/marketplace/actions/scriptvouch-pci-6-4-3-11-6-1-checkout-gate)
+
+> **Embed your own live badge:** [Generate a free SVG trust badge at scriptvouch.com/badges](https://scriptvouch.com/badges) · **CI/CD Gate:** [Install from GitHub Marketplace](https://github.com/marketplace/actions/scriptvouch-pci-6-4-3-11-6-1-checkout-gate)
+<!-- /live-badge-marketplace-mesh -->
+
+
 Zero-dependency stdio **Model Context Protocol (MCP)** server for **PCI DSS v4.0.1 Requirements 6.4.3 & 11.6.1** payment-page script, CSP, and SRI verification. Built for Cursor, Claude Code, Windsurf, and AI coding agents.
 
 > **Disclaimer:** Technical pre-audit evidence only — ScriptVouch is not a QSA and does not issue legal PCI DSS certification.
